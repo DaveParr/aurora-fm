@@ -12,7 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build and run host tests
-        run: make -C hello-aurora/tests
+        run: |
+          for t in */tests; do make -C "$t" || exit 1; done
 
   build:
     needs: test
