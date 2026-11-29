@@ -39,7 +39,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 {
     hw.ProcessAllControls();
 
-    /** 48 + 0..48 semitones = C3..C7 base, plus +-60 semitones of V/Oct. */
+    /** MIDI 24..72 (C1..C5) from the knob, plus V/Oct from the CV input. */
     float note = 24.f + 48.f * hw.GetKnobValue(KNOB_WARP) + hw.GetWarpVoct();
     voice.SetFreq(fm::midiToHz(note));
     voice.SetRatio(fm::quantiseRatio(knobCv(KNOB_TIME, CV_TIME)));
