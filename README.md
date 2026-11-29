@@ -107,6 +107,23 @@ N. Successfully flashed file "hello-aurora.bin" to address 0x90040000
 
 If the entry is missing or shows an error, check that `hello-aurora.bin` is the only `.bin` file in the root of the drive.
 
+### fm-voice
+
+A simple two-operator FM voice. Build with `make build PROJECT=fm-voice`.
+
+| Control | Function |
+|---------|----------|
+| `KNOB_WARP` + WARP CV | Pitch: knob sets the base note (C1 to C5), CV is 1V/oct |
+| `KNOB_TIME` (+CV) | Modulator ratio, stepped: 0.5 1 1.5 2 2.5 3 4 5 6 7 8 |
+| `KNOB_REFLECT` (+CV) | FM index (brightness) |
+| `KNOB_BLUR` (+CV) | Modulator feedback (grit) |
+| `KNOB_ATMOSPHERE` (+CV) | Decay time, 20 ms to 5 s |
+| `KNOB_MIX` (+CV) | Output level |
+| FREEZE gate / button | Trigger a note |
+| REVERSE gate / button | Hold: sustain as a drone |
+
+Output is mono on both channels. The envelope shapes both level and index, so each note starts bright and mellows as it decays. Host tests: `make -C fm-voice/tests`.
+
 ## Starting your own project
 
 From there the world is yours! Start writing code and show us what you got!
